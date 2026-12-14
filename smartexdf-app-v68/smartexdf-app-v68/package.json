@@ -1,0 +1,6 @@
+{
+  "name": "smartexdf-app",
+  "private": true,
+  "engines": { "node": "26.x" },
+  "dependencies": { "firebase-admin": "^12.6.0" }
+}
