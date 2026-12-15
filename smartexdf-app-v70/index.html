@@ -1957,7 +1957,7 @@ window.voice = () => {
 };
 { const sm = window.sendMsg; window.sendMsg = (...a) => { if (rec) rec.stop(); return sm(...a); }; }
 
-const APP_V = 'v70'; const APP_B = '1797326975';
+const APP_V = 'v70'; const APP_B = '1797327392';
 // ===== иконки (линейные, в цвет текста) =====
 const UIC = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
@@ -2444,7 +2444,7 @@ const attList = () => {
   ['tab', 'openChat', 'closeChat'].forEach(wrap);
   new MutationObserver(() => {
     H.classList.toggle('inchat', !!mainEl.querySelector('.conv'));
-    if (ENTER) { const fresh = Date.now() - ENTER < 450; ENTER = 0; const c = mainEl.firstElementChild; if (c && fresh) { c.classList.add('enter'); } }
+    if (ENTER) { const fresh = Date.now() - ENTER < 450; ENTER = 0; const c = mainEl.firstElementChild; if (c && fresh) { c.classList.add('enter'); setTimeout(() => c.classList.remove('enter'), 1100); } }
   }).observe(mainEl, { childList: true });
 })();
 
