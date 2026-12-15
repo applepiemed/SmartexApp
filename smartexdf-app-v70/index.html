@@ -1957,7 +1957,7 @@ window.voice = () => {
 };
 { const sm = window.sendMsg; window.sendMsg = (...a) => { if (rec) rec.stop(); return sm(...a); }; }
 
-const APP_V = 'v70'; const APP_B = '1797327392';
+const APP_V = 'v70'; const APP_B = '1797327741';
 // ===== иконки (линейные, в цвет текста) =====
 const UIC = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
@@ -3413,7 +3413,10 @@ dscUnread = function (kind) {
 { const p0 = paint; paint = function () {
   const m = document.getElementById('main'); let st = null, tabK = S.tab;
   if (m) { st = {}; m.querySelectorAll('details').forEach((d, i) => { const k = (d.querySelector('summary')?.textContent || '').trim() + '#' + i; st[k] = d.open; }); }
+  const cands = () => { const o = {}, out = []; m.querySelectorAll('*').forEach((e) => { const oy = getComputedStyle(e).overflowY; if ((oy === 'auto' || oy === 'scroll') && !e.classList.contains('dmsgs') && !e.classList.contains('col')) { const c = e.id || (e.className + '').split(' ')[0] || e.tagName; o[c] = (o[c] || 0) + 1; out.push([c + '#' + o[c], e]); } }); return out; }, sc = {};
+  if (m) { try { cands().forEach(([k, e]) => { if (e.scrollTop > 0) sc[k] = e.scrollTop; }); } catch (_) {} }
   const r = p0.apply(this, arguments);
+  try { if (m && tabK === S.tab && Object.keys(sc).length) cands().forEach(([k, e]) => { if (k in sc) e.scrollTop = sc[k]; }); } catch (_) {}
   try { if (st && m && tabK === S.tab) m.querySelectorAll('details').forEach((d, i) => { const k = (d.querySelector('summary')?.textContent || '').trim() + '#' + i; if (k in st && st[k] && !d.open) d.open = true; }); } catch (_) {}
   return r;
 }; }
