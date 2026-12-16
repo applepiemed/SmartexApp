@@ -708,6 +708,61 @@ html::after, body::before { display: none !important; animation: none !important
 }
 /* слово дня не должно «появляться» заново при каждой перерисовке */
 .qcard, .qcard.bdc { animation: none !important; }
+.row2 { display: flex; gap: 8px; align-items: center; margin: 6px 0; flex-wrap: wrap; } .row2 input { margin: 0; flex: 1; min-width: 100px; } .row2 .btn { width: auto; margin: 0; } .codeb { margin-top: 10px; }
+.inp textarea[data-ta] { flex: 1; min-width: 0; margin: 0; resize: none; line-height: 1.35; max-height: 140px; min-height: 44px; padding: 11px 12px; box-sizing: border-box; font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+html .conv .inp .pill textarea[data-ta] { border: 0 !important; background: transparent !important; box-shadow: none !important; color: var(--mt); padding: 11px 4px !important; min-height: 44px; }
+.inp { align-items: flex-end !important; }
+.inp textarea[data-ta], .inp textarea[data-ta]:focus { border: 0 !important; outline: none !important; background: transparent !important; box-shadow: none !important; color: var(--mt, inherit); padding: 11px 6px !important; }
+html .conv .inp .pill { align-items: flex-end; border-radius: 22px; }
+/* ===== v70: чат (вариант A, прозрачный фон) ===== */
+html:not([data-theme="black"]) { --mi: rgba(255, 255, 255, .92); --mo: #f5e6b0; --mt: #1b1b1b; --mtime: #7a7360; --mtick: #b8860b; --mhead: rgba(255, 255, 255, .78); --dsep: rgba(255, 255, 255, .9); --wab: transparent; --wag: #b8860b; }
+html[data-theme="black"] { --mi: rgba(34, 34, 37, .88); --mo: rgba(62, 50, 16, .94); --mt: #f1f1f1; --mtime: #9a9a9a; --mtick: #e8c14a; --mhead: rgba(23, 23, 26, .72); --dsep: rgba(34, 34, 37, .85); --wab: transparent; --wag: #e8c14a; }
+html .conv { background: transparent !important; box-shadow: none !important; }
+#msgs { background: transparent !important; background-image: none !important; }
+html .conv .inp { background: var(--mhead) !important; }
+#msgs .mr .m { border-radius: 14px; box-shadow: none; }
+#msgs .mr .m.tl { border-top-left-radius: 0; } #msgs .mr .m.me.tl { border-top-left-radius: 14px; border-top-right-radius: 0; }
+.dsep span { box-shadow: none; background: var(--dsep); }
+#msgs .m .qt { background: rgba(232, 193, 74, .1); border-left-color: var(--wag); } #msgs .m .qt b { color: var(--wag); }
+html .conv .inp .btn.send { background: #e8c14a; color: #2a2108; }
+.conv .inp .pill .ico[onclick^="vrec"] { display: none !important; }
+.conv .inp:not(.ht) .btn.send:not(.mic) { display: none !important; } .conv .inp.ht .btn.mic { display: none !important; }
+html .inp .btn.mic::before { content: none !important; } .conv .inp .btn.mic svg { width: 22px; height: 22px; }
+.db { background: var(--mi); color: var(--mt); } .dbox { background: transparent; }
+/* ===== v70: лента согласований ===== */
+.ai { width: 18px; height: 18px; display: block; }
+.apx, .apl { display: flex; flex-direction: column; }
+.apg { border-bottom: .5px solid color-mix(in srgb, var(--ink, #888) 14%, transparent); }
+.aprow { display: flex; align-items: center; gap: 11px; padding: 11px 6px; cursor: pointer; border-radius: 12px; }
+.apg.sel > .aprow { background: rgba(232, 193, 74, .12); }
+.apic { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; }
+.apic.k-invoice { background: rgba(232, 193, 74, .18); color: #c9a227; } html[data-theme="black"] .apic.k-invoice { color: #e8c14a; }
+.apic.k-doc { background: rgba(120, 120, 120, .16); color: #555; } html[data-theme="black"] .apic.k-doc { background: rgba(255, 255, 255, .1); color: #f2f2f2; }
+.apic.k-text { background: rgba(201, 128, 58, .2); color: #b8651a; } html[data-theme="black"] .apic.k-text { color: #d99048; }
+.apic.s-approved { background: rgba(29, 158, 117, .16); color: #1d9e75; } .apic.s-rejected, .apic.s-cancelled { background: rgba(120, 120, 120, .14); color: #888; }
+.apt { flex: 1; min-width: 0; } .apt b { display: block; font-weight: 600; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.apt small { display: block; opacity: .65; font-size: .78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aptm { font-size: .72rem; opacity: .6; white-space: nowrap; align-self: flex-start; padding-top: 3px; }
+.apnw { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #e8c14a; margin-left: 7px; vertical-align: middle; }
+.apfull { padding: 4px 0 10px; } .apfull > .card { margin: 0; }
+.apdk { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 16px; align-items: start; }
+.apdk .apl { position: sticky; top: 8px; max-height: calc(100vh - 120px); overflow-y: auto; }
+.apdk .apr > .card { margin-top: 0; }
+/* ===== v70: файлы ===== */
+.apch { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 6px; }
+.apc { width: auto; margin: 0; padding: 5px 13px; border-radius: 15px; border: 0; background: color-mix(in srgb, var(--ink, #888) 10%, transparent); color: inherit; font-size: .8rem; min-height: 0; }
+.apc.on { background: #e8c14a; color: #2a2108; font-weight: 600; }
+.apsec { font-size: .72rem; opacity: .6; letter-spacing: .04em; text-transform: uppercase; margin: 12px 2px 2px; }
+.afr { display: flex; align-items: center; gap: 11px; padding: 9px 2px; border-bottom: .5px solid color-mix(in srgb, var(--ink, #888) 12%, transparent); }
+.afi { width: 34px; height: 38px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex: none; }
+.afi.t-pdf { background: rgba(226, 75, 74, .16); color: #d64545; } .afi.t-xl { background: rgba(29, 158, 117, .16); color: #1d9e75; } .afi.t-im { background: rgba(232, 193, 74, .2); color: #b8860b; } .afi.t-dc { background: rgba(120, 120, 120, .16); color: #666; }
+html[data-theme="black"] .afi.t-dc { background: rgba(255, 255, 255, .1); color: #eee; } html[data-theme="black"] .afi.t-im { color: #e8c14a; }
+.aft { flex: 1; min-width: 0; cursor: pointer; } .aft b { display: block; font-weight: 600; font-size: .9rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.aft small { display: block; opacity: .65; font-size: .75rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: underline dotted; }
+.afb { width: 36px; height: 36px; min-height: 0; padding: 0; margin: 0; border: 0; background: transparent; color: inherit; opacity: .7; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; flex: none; }
+.afb:hover { opacity: 1; background: color-mix(in srgb, var(--ink, #888) 10%, transparent); }
+.apdk, .apx, .afw { grid-column: 1 / -1; }
+html .conv > .who, html .conv > .selbar { background: #f6f3ea !important; } html[data-theme="black"] .conv > .who, html[data-theme="black"] .conv > .selbar { background: #17171a !important; }
 </style>
 </head>
 <body>
@@ -1546,12 +1601,12 @@ const apprPending = () => S.me ? apprAll().filter((x) => x.to_uid === S.me.uid &
 const apprDot = () => S.me ? apprAll().filter((x) => x.to_uid === S.me.uid && x.status === 'pending' && ms(x) > apSeen()).length : 0;
 const KINDS = () => ({ text: t('n_kTxtS'), doc: t('n_kDoc'), invoice: t('n_kInv') });
 const stTag = (s) => `<span class="tag ${s === 'approved' ? 'dn' : s === 'rejected' ? 'or' : s === 'cancelled' ? 'gr' : 'gold'}">${s === 'approved' ? '✓ ' + t('n_stOk') : s === 'rejected' ? t('n_stNo') : s === 'cancelled' ? t('n_stCx') : t('n_stW')}</span>`;
-const apHead = (x) => `<b>${h(x.title)}</b> <span class="tag">${KINDS()[x.kind] || t('n_kTxtS')}</span>${x.kind === 'invoice' && x.amount ? `<span class="tag gold">${fmtN(x.amount)} ₸</span>` : ''}`;
+const apHead = (x) => `<i class="apk" data-key="${h(x.batch || x.id)}"></i><b>${h(x.title)}</b> <span class="tag">${KINDS()[x.kind] || t('n_kTxtS')}</span>${x.kind === 'invoice' && x.amount ? `<span class="tag gold">${fmtN(x.amount)} ₸</span>` : ''}`;
 const apBody = (x) => `${x.text ? `<p>${h(x.text)}</p>` : ''}${filesHtml(x)}${(x.obs || []).length ? `<small class="obsl">👁 ${t('n_obs')}: ${h(x.obs.join(', '))}</small>` : ''}`;
 const apAlso = (x) => { const o = (x.rcpt || []).filter((n) => n !== x.to_name); return o.length ? `<details class="rcp"><summary class="muted">${t('n_alsoSent')}: ${o.length}</summary><div class="rcl">${h(o.join(', '))}</div></details>` : ''; };
 const apDecision = (x) => x.status === 'cancelled' ? `<small>${t('n_stCx')} · ${fmt(x.cancelled_at?.toDate?.())}</small>` : x.status !== 'pending' ? `<div class="apd ${x.status}">${x.status === 'approved' ? '✅ ' : '⛔ '}${x.status === 'approved' ? t('n_by') : t('n_stNo')}: <b>${h(x.approved_name || x.to_name || '')}</b> · ${fmt(x.decided_at?.toDate?.())}</div>${x.comment ? `<p><small>${h(x.comment)}</small></p>` : ''}` : '';
 function appr() {
-  const me = S.me.uid, f = S.af || 'me', A = (S.af === 'closed' ? apprClosed() : apprAll()).sort((a, b) => ms(b) - ms(a)), q = (S.apq || '').toLowerCase();
+  const me = S.me.uid, f = S.af || 'me', A = (S.af === 'closed' ? apprClosed() : apprAll()).sort((a, b) => apAct(b) - apAct(a)), q = (S.apq || '').toLowerCase();
   const inbox = A.filter((x) => x.to_uid === me), sent = A.filter((x) => x.from_uid === me);
   const form = `<details class="card"${S.apOpen ? ' open' : ''} ontoggle="apOpen(this)"><summary>+ ${t('n_apprNew')}</summary>
     <select id="ap_kind"><option value="text">${t('n_kTxt')}</option><option value="doc">${t('n_kDoc')}</option><option value="invoice">${t('n_kInv')}</option></select>
@@ -1784,6 +1839,14 @@ window.showMap = safe(async (uid) => {
 });
 
 // ===== Данные руководителя (с правами) =====
+const L3 = (ru, kk, en) => (S.lang === 'kk' ? kk : S.lang === 'en' ? en : ru);
+const codeCard = () => `<details class="card"><summary>${sm('shield', L3('Отметка по коду (для отдельных сотрудников)', 'Код арқылы белгілену (жеке қызметкерлерге)', 'Check-in by code (selected employees)'))}</summary>
+  <div class="muted">${L3('Для сотрудников, у которых не работает Wi-Fi/геопозиция (например, проводной интернет). Задайте личный код 4–8 цифр и сообщите его лично. Код хранится только в зашифрованном виде.', 'Wi-Fi/геолокация істемейтін қызметкерлерге (мысалы, сымды интернет). 4–8 саннан тұратын жеке код беріңіз.', 'For employees whose Wi-Fi/location check does not work (e.g. wired internet). Set a personal 4–8 digit code and tell it personally. Stored only as a hash.')}</div>
+  ${S.emps.filter((e) => e.group !== 'guard').map((e) => `<div class="row2"><span style="flex:1">${h(e.name)}${e.code_ok ? ' <span class="tag gold">' + L3('код есть', 'код бар', 'code set') + '</span>' : ''}</span><input id="cd_${e.id}" type="text" inputmode="numeric" maxlength="8" placeholder="${L3('код', 'код', 'code')}" style="max-width:110px"><button class="ghost" style="width:auto" onclick="codeSet('${e.id}')">${L3('Задать', 'Беру', 'Set')}</button>${e.code_ok ? `<button class="ghost" style="width:auto" onclick="codeOff('${e.id}')">✕</button>` : ''}</div>`).join('')}</details>`;
+const codeApi = async (body) => { const tk = await auth.currentUser.getIdToken(); const r = await fetch('/api/code', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, idToken: tk }) }); let j = {}; try { j = await r.json(); } catch (_) {} return { status: r.status, ...j }; };
+window.codeSet = async (uid) => { const v = ($('cd_' + uid)?.value || '').trim(); if (!/^\d{4,8}$/.test(v)) return toast(L3('Код: от 4 до 8 цифр', 'Код: 4–8 сан', 'Code: 4–8 digits')); const r = await codeApi({ action: 'set', uid, code: v }); toast(r.ok ? L3('Код задан', 'Код берілді', 'Code set') : L3('Ошибка', 'Қате', 'Error') + ': ' + (r.error || r.status)); };
+window.codeOff = async (uid) => { const r = await codeApi({ action: 'off', uid }); toast(r.ok ? L3('Код отключён', 'Код өшірілді', 'Code removed') : L3('Ошибка', 'Қате', 'Error') + ': ' + (r.error || r.status)); };
+window.codeIn = async () => { const v = ($('att_code')?.value || '').trim(); if (!v) return; say('⏳ ' + t('wait')); const r = await codeApi({ action: 'checkin', code: v, device: typeof deviceId !== 'undefined' ? deviceId : 'code' }); if (r.ok) { S.att = { user_id: S.me.uid, scan_date: dayKey(), scanned_at: { toDate: () => new Date() } }; say(''); toast(L3('Отметка принята', 'Белгі қабылданды', 'Checked in')); paint(); } else say(r.error === 'wrong' ? L3('Неверный код. Осталось попыток: ', 'Код қате. Әрекет қалды: ', 'Wrong code. Attempts left: ') + (r.left ?? '') : r.error === 'locked' ? L3('Слишком много попыток. Обратитесь к руководителю.', 'Тым көп әрекет. Басшыға хабарласыңыз.', 'Too many attempts. Contact your manager.') : L3('Не удалось отметиться', 'Белгілену мүмкін болмады', 'Check-in failed') + ' (' + (r.error || r.status) + ')', 1); };
 function data() {
   const o = S.office, A = S.admin;
   const att = can('att') ? `<details class="card" open><summary>${sm('clock', t('att'))}</summary>
@@ -1799,13 +1862,19 @@ function data() {
       <p class="muted">${o ? `Wi-Fi (IP): ${(o.allowed_ips || []).map((x) => h(x)).join(', ') || '—'}<br>${t('point')}: ${o.geo_lat?.toFixed(5)}, ${o.geo_lng?.toFixed(5)} · ${t('rad')} ${o.geo_radius}` : t('noOff')}</p>
       <input id="o_r" type="number" min="50" value="${o?.geo_radius || 150}"><div class="muted">${t('radLbl')}</div>
       <button class="btn" onclick="bindOffice()">${t('bind')}</button><button class="dark" onclick="addWifi()">${t('addW')}</button><p class="muted">${t('offHint')}</p>${ipBlock(o)}</details>` : '';
-  return `${pgHead(sm('chart', t('data')))}${att}${reps}${A ? rolesCard() : ''}${A ? coCard() : ''}${A ? inqCard() : ''}${off}`;
+  return `${pgHead(sm('chart', t('data')))}${att}${reps}${A ? rolesCard() : ''}${A ? coCard() : ''}${A ? codeCard() : ''}${A ? inqCard() : ''}${off}`;
 }
 window.exp = (k) => { if (!can('export')) return toast(t('n_noPerm')); dl(k, SRC[k]()); };
 
 // ===== отметка: Wi-Fi офиса ИЛИ геопозиция (работает и без Wi-Fi) =====
 const posTry = (o) => new Promise((ok, no) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(ok, no, o) : no({ code: 0 }));
 const getPos = async () => { try { return await posTry({ enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }); } catch (e) { if (e && e.code === 1) throw e; return await posTry({ enableHighAccuracy: false, timeout: 15000, maximumAge: 120000 }); } };
+// все публичные адреса этого устройства (IPv4 и IPv6, несколько сервисов — проводное подключение часто выходит с другим адресом)
+const myIps = async () => {
+  const one = (u, parse) => Promise.race([fetch(u, { cache: 'no-store' }).then((r) => r.text()).then(parse), new Promise((_, no) => setTimeout(no, 4500))]);
+  const r = await Promise.allSettled([one('https://api.ipify.org?format=json', (x) => JSON.parse(x).ip), one('https://api64.ipify.org?format=json', (x) => JSON.parse(x).ip), one('https://www.cloudflare.com/cdn-cgi/trace', (x) => (x.match(/^ip=(.+)$/m) || [])[1])]);
+  return [...new Set(r.filter((x) => x.status === 'fulfilled' && x.value).map((x) => String(x.value).trim()))];
+};
 window.checkIn = async () => {
   say('⏳ ' + t('wait'));
   let st = 'office';
@@ -1813,11 +1882,11 @@ window.checkIn = async () => {
     const o = (await getDoc(doc(db, 'settings', 'office'))).data();
     if (!o || o.geo_lat == null) return say(t('nooffice'), 1);
     let how = 'wifi', ipOk = false, loc = null;
-    try { const ip = await Promise.race([myIp(), new Promise((_, no) => setTimeout(no, 4000))]); ipOk = (o.allowed_ips || []).includes(ip); } catch (_) {}
+    const ips = await myIps(); ipOk = ips.some((ip) => (o.allowed_ips || []).includes(ip)); const ipNote = ' (IP: ' + (ips.join(', ') || '—') + ')';
     if (!ipOk) {
-      let p; try { p = await getPos(); } catch (e) { return say(t(e && e.code === 1 ? 'n_geoDenied' : 'n_geoFail'), 1); }
+      let p; try { p = await getPos(); } catch (e) { return say(t(e && e.code === 1 ? 'n_geoDenied' : 'n_geoFail') + ipNote, 1); }
       const d = dist(p.coords.latitude, p.coords.longitude, o.geo_lat, o.geo_lng), r = o.geo_radius || 150, acc = Math.min(p.coords.accuracy || 0, 100);
-      if (d - acc > r) return say(t('far', Math.round(d), r), 1);
+      if (d - acc > r) return say(t('far', Math.round(d), r) + ipNote, 1);
       how = 'gps'; loc = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy || 0) };
     } else { try { const q = await posTry({ enableHighAccuracy: false, timeout: 4000, maximumAge: 300000 }); loc = { lat: q.coords.latitude, lng: q.coords.longitude, acc: Math.round(q.coords.accuracy || 0) }; } catch (_) {} }
     st = 'profile'; await fp; const dev = deviceId || 'unknown-device', u = S.me, pr = doc(db, 'profiles', u.uid), ps = await getDoc(pr);
@@ -1849,7 +1918,9 @@ const attCard = () => {
   const body = ok ? `<span class="aok${lateX ? ' lt' : ''}">${ico('shield')}${t('okAt', hm(S.att.scanned_at?.toDate?.()))}${lateX ? ' · ' + t('late') : ''}</span>`
     : S.msg ? `<span class="${S.err ? 'bad' : ''}">${h(S.msg)}</span>${S.err ? ` <button class="lnk" onclick="autoCheck(true)">${t('n_retry')}</button>` : ''}`
     : `<span class="muted">${t('n_attAuto')} ${t('n_attDue')}</span>`;
-  return `<div class="card attc">${body}</div>`;
+  const codeOn = !ok && (S.emps || []).find((e) => e.id === S.me.uid)?.code_ok;
+  const codeBox = codeOn ? `<div class="codeb"><div class="muted">${L3('Не получается отметиться автоматически? Введите личный код, выданный руководителем.', 'Автоматты түрде белгіленбесе, басшы берген жеке кодты енгізіңіз.', 'Cannot check in automatically? Enter the personal code given by your manager.')}</div><div class="row2"><input id="att_code" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="${L3('Код', 'Код', 'Code')}" onkeydown="if(event.key==='Enter')codeIn()"><button class="btn" onclick="codeIn()">${L3('Отметиться по коду', 'Код арқылы белгілену', 'Check in with code')}</button></div></div>` : '';
+  return `<div class="card attc">${body}${codeBox}</div>`;
 };
 setInterval(() => autoCheck(), 20000);
 // держим вход надёжно: просим браузер не очищать данные сайта
@@ -1957,7 +2028,7 @@ window.voice = () => {
 };
 { const sm = window.sendMsg; window.sendMsg = (...a) => { if (rec) rec.stop(); return sm(...a); }; }
 
-const APP_V = 'v70'; const APP_B = '1797327741';
+const APP_V = 'v70'; const APP_B = '1797441242';
 // ===== иконки (линейные, в цвет текста) =====
 const UIC = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
@@ -3222,11 +3293,12 @@ Object.assign(L.en, { n_closedTab: 'Closed', n_close: 'Close', n_reopen: 'Reopen
 
 // ===== v54 =====
 // --- «Закрытые»: личный архив задач, согласований и сделок
-const isCl = (k) => !!(S.clo && S.clo[k]);
+const apAuto = (k) => { if (!k.startsWith('a_')) return false; const id = k.slice(2), g = merge('appr').filter((x) => (x.batch || x.id) === id); if (!g.length) return false; const live = g.filter((x) => x.status !== 'cancelled'); return !live.length || !live.some((x) => x.status === 'pending'); };
+const isCl = (k) => (S.clo && k in S.clo ? !!S.clo[k] : apAuto(k));
 const tFilt = (k, dn) => { const key = 't_' + (k.batch || k.id); return S.tf === 'closed' ? isCl(key) : !isCl(key) && ((S.tf === 'done') === !!dn); };
 const clBtn = (key) => `<div class="clz"><button class="ghost" onclick="event.stopPropagation();${isCl(key) ? 'reopenIt' : 'closeIt'}('${key}')">${isCl(key) ? '↩ ' + t('n_reopen') : '✓ ' + t('n_close')}</button></div>`;
 const clMini = (key) => `<button class="ghost clm" onclick="event.stopPropagation();${isCl(key) ? 'reopenIt' : 'closeIt'}('${key}')">${isCl(key) ? '↩' : '✓'} ${isCl(key) ? t('n_reopen') : t('n_close')}</button>`;
-const clSave = (key, on) => { S.clo = S.clo || {}; if (on) S.clo[key] = Date.now(); else delete S.clo[key]; paint(); return setDoc(doc(db, 'user_prefs', S.me.uid), { closed: { [key]: on ? Date.now() : deleteField() }, updated: serverTimestamp() }, { merge: true }); };
+const clSave = (key, on) => { S.clo = S.clo || {}; const ap = key.startsWith('a_'), v = on ? Date.now() : ap ? 0 : null; if (v !== null) S.clo[key] = v; else delete S.clo[key]; paint(); return setDoc(doc(db, 'user_prefs', S.me.uid), { closed: { [key]: v !== null ? v : deleteField() }, updated: serverTimestamp() }, { merge: true }); };
 window.closeIt = safe(async (key) => { await clSave(key, true); toast(t('n_closedOk')); });
 window.reopenIt = safe(async (key) => { await clSave(key, false); toast(t('n_reopenOk')); });
 // --- «Назад» из карточки сделки закрывает карточку, а не уходит на другую вкладку
@@ -3441,6 +3513,126 @@ document.body.insertAdjacentHTML('afterbegin', '<div id="bgh" aria-hidden="true"
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && document.getElementById('mdr') && !document.querySelector('.modal.on, .modal[style*="flex"]')) window.closeMd(); });
   addEventListener('resize', () => { if (!desk()) window.closeMd(true); });
 }
+// --- многострочное поле сообщения: текст переносится и растёт вверх, начало не исчезает
+{
+  const SEL = 'input#mi, input[id^="di_"], input[id^="cm_"]';
+  const fit = (t) => { t.style.height = 'auto'; t.style.height = Math.min(t.scrollHeight, 140) + 'px'; t.style.overflowY = t.scrollHeight > 140 ? 'auto' : 'hidden'; try { window.apHt && window.apHt(t); } catch (_) {} };
+  const up = (i) => {
+    if (i.dataset.ta) return; const t = document.createElement('textarea');
+    t.id = i.id; t.rows = 1; t.className = i.className; t.placeholder = i.placeholder; t.value = i.value; t.dataset.ta = '1'; t.setAttribute('enterkeyhint', 'send'); t.setAttribute('autocomplete', 'off');
+    const ok = i.getAttribute('onkeydown'); if (ok) t.setAttribute('onkeydown', ok);
+    t.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) e.preventDefault(); });
+    t.addEventListener('input', () => fit(t));
+    const d = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, 'value');
+    Object.defineProperty(t, 'value', { get() { return d.get.call(t); }, set(v) { d.set.call(t, v); fit(t); }, configurable: true });
+    i.replaceWith(t); fit(t);
+  };
+  const scan = () => document.querySelectorAll(SEL).forEach(up);
+  new MutationObserver(scan).observe(document.body, { childList: true, subtree: true }); scan();
+}
+
+// ===== v70: согласования — компактная лента, закрытые, поднятие вверх, вкладка «Файлы»; чат: кнопка микрофон/отправка =====
+const AI = {
+  invoice: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+  doc: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 13h5M10 17h5"/>',
+  text: '<path d="M5 6h14M5 11h14M5 16h9"/>',
+  x: '<path d="M6 6l12 12M18 6L6 18"/>',
+  ok: '<path d="M5 12l5 5 9-10"/>',
+  eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+  dl: '<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>',
+  xl: '<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12l4 6M14 12l-4 6"/>',
+  im: '<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M5 18l5-5 4 4 2-2 3 3"/>',
+};
+const aSvg = (k) => `<svg class="ai" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${AI[k] || ''}</svg>`;
+const AKIND = { invoice: 'invoice', doc: 'doc', text: 'text' };
+let AP_M = null;
+const apMemo = () => {
+  if (AP_M && Date.now() - AP_M.t < 60) return AP_M;
+  const th = {}; merge('dsc').forEach((m) => { const k = String(m.thread || ''); if (k.startsWith('a_')) { const v = tmsg(m); if (v > (th[k] || 0)) th[k] = v; } });
+  const g = {}; merge('appr').forEach((x) => { const id = x.batch || x.id, v = Math.max(ms(x), x.decided_at?.toMillis?.() || 0, x.cancelled_at?.toMillis?.() || 0, th['a_' + id] || 0); if (v > (g[id] || 0)) g[id] = v; });
+  AP_M = { t: Date.now(), g }; return AP_M;
+};
+const apAct = (x) => apMemo().g[x.batch || x.id] || ms(x);
+const apGroups = () => { const m = new Map(); dedupAp(merge('appr')).forEach((x) => { const k = x.batch || x.id; (m.get(k) || m.set(k, []).get(k)).push(x); }); return m; };
+const apState = (L2) => { const live = L2.filter((y) => y.status !== 'cancelled'); if (!live.length) return 'cancelled'; if (live.some((y) => y.status === 'pending')) return 'pending'; return live.some((y) => y.status === 'rejected') ? 'rejected' : 'approved'; };
+const apTm = (v) => { const d = new Date(v), n = new Date(), loc = VLANG[S.lang] || 'ru-RU';
+  if (d.toDateString() === n.toDateString()) return d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
+  if (d.toDateString() === new Date(n - 864e5).toDateString()) return L3('вчера', 'кеше', 'yesterday');
+  return d.toLocaleDateString(loc, { day: 'numeric', month: 'short' }); };
+const apRow = (key, L2, sel, txt, full) => {
+  const x = L2[0], st = apState(L2), kind = AKIND[x.kind] ? x.kind : 'text', th = 'a_' + key, me = S.me.uid;
+  const unread = thMsgs(th).some((m) => m.from !== me && tmsg(m) > thSeen(th)) || L2.some((y) => y.to_uid === me && y.status === 'pending' && ms(y) > apSeen());
+  const rj = st === 'rejected' ? L2.find((y) => y.status === 'rejected') : null, kl = KINDS()[x.kind] || KINDS().text;
+  const sub = st === 'pending' ? h(x.name || '') + (x.kind === 'invoice' && x.amount ? ' · ' + fmtN(x.amount) + ' ₸' : '')
+    : st === 'approved' ? L3('Согласовано', 'Келісілді', 'Approved') : st === 'rejected' ? L3('Отклонено', 'Қабылданбады', 'Rejected') + (rj?.to_name ? ' · ' + h(rj.to_name) : '') : L3('Отменено', 'Бас тартылды', 'Cancelled');
+  const ic = st === 'pending' ? aSvg(kind) : aSvg(st === 'approved' ? 'ok' : 'x'), cls = st === 'pending' ? 'k-' + kind : 's-' + st;
+  return `<div class="apg${sel ? ' sel' : ''}" data-k="${h(key)}" data-t="${h(String(txt || '').toLowerCase().replace(/\s+/g, ' ').slice(0, 500))}"><div class="aprow" onclick="apSel('${h(key)}')"><span class="apic ${cls}">${ic}</span><div class="apt"><b>${h(x.title)}${unread ? '<span class="apnw"></span>' : ''}</b><small>${h(kl)} · ${sub}</small></div><span class="aptm">${apTm(apAct(x))}</span></div>${full || ''}</div>`;
+};
+window.apSel = (key) => { const wide = innerWidth >= 1100; S.apSel = !wide && S.apSel === key ? null : key; paint(); if (!wide) setTimeout(() => document.querySelector('.apg.sel')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); };
+const apFilt2 = () => { const q = (S.sq?.appr || '').toLowerCase().split(/\s+/).filter(Boolean); document.querySelectorAll('.apg[data-t]').forEach((e) => { e.style.display = !q.length || q.every((w) => e.dataset.t.includes(w)) ? '' : 'none'; }); };
+{ const s0 = window.srchSet; window.srchSet = (pg, v) => { s0(pg, v); if (pg === 'appr') apFilt2(); }; }
+// --- файлы согласований
+const FT = (n) => { const e = extOf(n); return /^(xls|xlsx|csv|ods)$/.test(e) ? 'xl' : /^(jpe?g|png|gif|webp|heic|bmp)$/.test(e) ? 'im' : e === 'pdf' ? 'pdf' : 'dc'; };
+const FG = { xl: 'x', im: 'i', pdf: 'd', dc: 'd' };
+const apFileItems = () => {
+  const G = apGroups(), out = [], seen = new Set();
+  const info = (key) => { const L2 = G.get(key); return L2 ? { x: L2[0], closed: isCl('a_' + key) } : null; };
+  G.forEach((L2, key) => { const x = L2[0], c = isCl('a_' + key); L2.forEach((y) => (y.files || []).forEach((f) => { if (!f?.id || seen.has(f.id)) return; seen.add(f.id); out.push({ f, key, title: x.title, kind: x.kind, by: x.name, at: ms(x), closed: c }); })); });
+  merge('dsc').forEach((m) => { const th = String(m.thread || ''); if (!th.startsWith('a_') || !(m.files || []).length) return; const key = th.slice(2), i = info(key); if (!i) return;
+    m.files.forEach((f) => { if (!f?.id || seen.has(f.id)) return; seen.add(f.id); out.push({ f, key, title: i.x.title, kind: i.x.kind, by: m.name, at: tmsg(m), closed: i.closed }); }); });
+  return out.sort((a, b) => b.at - a.at);
+};
+const apDay = (v) => { const d = new Date(v), n = new Date(), loc = VLANG[S.lang] || 'ru-RU'; if (d.toDateString() === n.toDateString()) return L3('Сегодня', 'Бүгін', 'Today'); if (d.toDateString() === new Date(n - 864e5).toDateString()) return L3('Вчера', 'Кеше', 'Yesterday'); return d.toLocaleDateString(loc, { day: 'numeric', month: 'long', year: 'numeric' }); };
+const apFilesHtml = () => {
+  const items = apFileItems(), T = S.afT || 'all', chip = (k, l) => `<button class="apc${T === k ? ' on' : ''}" data-c="${k}" onclick="apFt('${k}')">${l}</button>`;
+  let last = '', out = '';
+  items.forEach((it) => { const sec = apDay(it.at), ty = FT(it.f.name); if (sec !== last) { out += `<div class="apsec">${h(sec)}</div>`; last = sec; }
+    out += `<div class="afr" data-g="${FG[ty]}" data-t="${h((it.f.name + ' ' + it.title + ' ' + (it.by || '')).toLowerCase())}"><span class="afi t-${ty}">${aSvg(ty === 'xl' ? 'xl' : ty === 'im' ? 'im' : 'doc')}</span><div class="aft" onclick="apView('${it.f.id}','${h(it.f.name)}')"><b>${h(it.f.name)}</b><small onclick="event.stopPropagation();apGo('${h(it.key)}')">${h(it.title)} · ${h(it.by || '')}${it.f.size ? ' · ' + fsize(it.f.size) : ''}${it.closed ? ' · ' + L3('закрыто', 'жабық', 'closed') : ''}</small></div><button class="afb" onclick="apView('${it.f.id}','${h(it.f.name)}')" aria-label="${L3('Открыть', 'Ашу', 'Open')}">${aSvg('eye')}</button><button class="afb" onclick="dlFile('${it.f.id}')" aria-label="${L3('Скачать', 'Жүктеу', 'Download')}">${aSvg('dl')}</button></div>`; });
+  return `<div class="afw"><div class="srch"><input id="af_q" type="search" placeholder="${L3('Поиск по названию, автору, согласованию', 'Атауы, авторы, келісу бойынша іздеу', 'Search by name, author, approval')}" value="${h(S.afq || '')}" oninput="apFq(this.value)" autocomplete="off"></div>
+    <div class="apch">${chip('all', L3('Все', 'Барлығы', 'All'))}${chip('d', L3('Документы', 'Құжаттар', 'Documents'))}${chip('x', L3('Таблицы', 'Кестелер', 'Sheets'))}${chip('i', L3('Фото', 'Фото', 'Photos'))}</div>
+    <div id="af_list">${out || `<p class="muted center">${L3('Файлов пока нет', 'Әзірге файл жоқ', 'No files yet')}</p>`}</div></div>`;
+};
+const apFilesFilter = () => {
+  const l = $('af_list'); if (!l) return; const q = (S.afq || '').toLowerCase().split(/\s+/).filter(Boolean), T = S.afT || 'all'; let sec = null, any = false;
+  const flush = () => { if (sec) sec.style.display = any ? '' : 'none'; };
+  [...l.children].forEach((e) => { if (e.classList.contains('apsec')) { flush(); sec = e; any = false; } else if (e.classList.contains('afr')) { const ok = (T === 'all' || e.dataset.g === T) && q.every((w) => e.dataset.t.includes(w)); e.style.display = ok ? '' : 'none'; if (ok) any = true; } });
+  flush(); document.querySelectorAll('.apch .apc').forEach((b) => b.classList.toggle('on', b.dataset.c === T));
+};
+window.apFq = (v) => { S.afq = v; apFilesFilter(); };
+window.apFt = (k) => { S.afT = k; apFilesFilter(); };
+window.apGo = (key) => { const L2 = apGroups().get(key); if (!L2) return; const me = S.me.uid; S.af = isCl('a_' + key) ? 'closed' : L2.some((y) => y.to_uid === me) ? 'me' : L2[0].from_uid === me ? 'sent' : S.admin ? 'all' : 'me'; S.apSel = key; paint(); };
+window.apView = (id, name) => {
+  const e = extOf(name), pre = e === 'pdf' || FT(name) === 'im';
+  if (!pre) return window.dlFile(id);
+  const w = window.open('', '_blank'); (safe(async () => { const m = (await getDoc(doc(db, 'files', id))).data(); if (!m) { w?.close(); return toast(t('n_fGone')); } const parts = [];
+    for (let i = 0; i < m.chunks; i++) { const c = (await getDoc(doc(db, 'files', id, 'chunks', String(i)))).data(), bin = atob(c.d), u = new Uint8Array(bin.length); for (let j = 0; j < bin.length; j++) u[j] = bin.charCodeAt(j); parts.push(u); }
+    const url = URL.createObjectURL(new Blob(parts, { type: m.type })); if (w) w.location = url; else window.dlFile(id); }))();
+};
+// --- обёртка списка согласований
+{ const a0 = appr; appr = function () {
+  AP_M = null; const html = a0.apply(this, arguments), f = S.af || 'me';
+  let root; try { root = new DOMParser().parseFromString('<body>' + html + '</body>', 'text/html').body; } catch (_) { return html; }
+  const kids = () => [...root.children], seg = kids().find((e) => e.classList.contains('seg')); if (!seg) return html;
+  seg.insertAdjacentHTML('beforeend', `<button class="${f === 'files' ? 'on' : ''}" onclick="setAf('files')">${L3('Файлы', 'Файлдар', 'Files')}</button>`);
+  const after = []; for (let el = seg.nextElementSibling; el; el = el.nextElementSibling) after.push(el);
+  if (f === 'files') { after.forEach((e) => e.remove()); kids().filter((e) => e.classList.contains('srch')).forEach((e) => e.remove()); seg.insertAdjacentHTML('afterend', apFilesHtml()); return root.innerHTML; }
+  const G = apGroups(), rows = [], seen = new Set();
+  after.forEach((el) => { const k = el.classList.contains('card') && el.querySelector('.apk')?.dataset.key, L2 = k && G.get(k); if (L2 && !seen.has(k)) { seen.add(k); rows.push({ el, key: k, L2 }); } });
+  if (f === 'closed' && S.admin) { const tmp = document.createElement('div'); G.forEach((L2, k) => { if (seen.has(k) || !isCl('a_' + k)) return; seen.add(k); tmp.innerHTML = rowAllG(L2); const el = tmp.firstElementChild; if (el) rows.push({ el, key: k, L2 }); }); rows.sort((a, b) => apAct(b.L2[0]) - apAct(a.L2[0])); }
+  if (!rows.length) return root.innerHTML;
+  after.forEach((e) => e.remove());
+  const wide = innerWidth >= 1100, keys = rows.map((r) => r.key); let sel = S.apSel; if (!keys.includes(sel)) sel = wide ? keys[0] : null;
+  if (wide) { const cur = rows.find((r) => r.key === sel); seg.insertAdjacentHTML('afterend', `<div class="apdk"><div class="apl">${rows.map((r) => apRow(r.key, r.L2, r.key === sel, r.el.textContent)).join('')}</div><div class="apr">${cur.el.outerHTML}</div></div>`); }
+  else seg.insertAdjacentHTML('afterend', `<div class="apx">${rows.map((r) => apRow(r.key, r.L2, r.key === sel, r.el.textContent, r.key === sel ? `<div class="apfull">${r.el.outerHTML}</div>` : '')).join('')}</div>`);
+  return root.innerHTML;
+}; }
+{ const p0 = paint; paint = function () { const r = p0.apply(this, arguments); try { apFilt2(); apFilesFilter(); } catch (_) {} return r; }; }
+// --- чат: одна круглая кнопка — микрофон, а при наборе текста — отправка
+window.apHt = (t) => { const inp = (t && t.closest && t.closest('.inp')) || document.querySelector('.conv .inp'); if (!inp) return; const i = inp.querySelector('#mi'), has = (i && i.value.trim()) || document.querySelector('#fbl_c')?.textContent.trim(); inp.classList.toggle('ht', !!has); };
+const ensureMic = () => document.querySelectorAll('.conv .inp').forEach((inp) => { const s = inp.querySelector('.btn.send:not(.mic)'); if (s && !inp.querySelector('.btn.mic')) { const b = document.createElement('button'); b.className = 'btn send mic'; b.setAttribute('aria-label', t('n_vMsg')); b.setAttribute('onclick', "vrec('c')"); b.innerHTML = aSvg('mic'); s.after(b); } window.apHt(inp.querySelector('#mi')); });
+new MutationObserver(() => { try { ensureMic(); } catch (_) {} }).observe(document.body, { childList: true, subtree: true });
+document.addEventListener('input', (e) => { if (e.target && e.target.id === 'mi') window.apHt(e.target); }, true);
 
 document.documentElement.lang = S.lang;
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
