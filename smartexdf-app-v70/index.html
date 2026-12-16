@@ -781,6 +781,13 @@ html[data-theme="black"] .conv .inp .pill { background: #1f1f22; } html[data-the
   html nav#nav button, nav#nav button svg { transition: background-color .15s ease !important; }
   html nav#nav button { width: 42px !important; padding: 0 !important; justify-content: center; }
 }
+/* ПК: названия всегда видны рядом с иконками */
+@media (min-width: 1100px) {
+  nav#nav button .lb, nav#nav button:hover .lb, nav#nav button:focus-visible .lb, nav#nav button.on .lb { display: inline-block !important; max-width: 140px !important; opacity: 1 !important; margin: 0 0 0 7px !important; transition: none !important; }
+  html nav#nav button { width: auto !important; padding: 0 12px !important; justify-content: flex-start; }
+  html body nav#nav[id] { left: 210px !important; }
+}
+@media (min-width: 1400px) { html body nav#nav[id] { left: 300px !important; } }
 </style>
 </head>
 <body>
@@ -2046,7 +2053,7 @@ window.voice = () => {
 };
 { const sm = window.sendMsg; window.sendMsg = (...a) => { if (rec) rec.stop(); return sm(...a); }; }
 
-const APP_V = 'v70'; const APP_B = '1797442387';
+const APP_V = 'v70'; const APP_B = '1797442785';
 // ===== иконки (линейные, в цвет текста) =====
 const UIC = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
