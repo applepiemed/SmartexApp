@@ -708,6 +708,7 @@ html::after, body::before { display: none !important; animation: none !important
 }
 /* слово дня не должно «появляться» заново при каждой перерисовке */
 .qcard, .qcard.bdc { animation: none !important; }
+.row2 { display: flex; gap: 8px; align-items: center; margin: 6px 0; flex-wrap: wrap; } .row2 input { margin: 0; flex: 1; min-width: 100px; } .row2 .btn { width: auto; margin: 0; } .codeb { margin-top: 10px; }
 </style>
 </head>
 <body>
@@ -1784,6 +1785,14 @@ window.showMap = safe(async (uid) => {
 });
 
 // ===== Данные руководителя (с правами) =====
+const L3 = (ru, kk, en) => (S.lang === 'kk' ? kk : S.lang === 'en' ? en : ru);
+const codeCard = () => `<details class="card"><summary>${sm('shield', L3('Отметка по коду (для отдельных сотрудников)', 'Код арқылы белгілену (жеке қызметкерлерге)', 'Check-in by code (selected employees)'))}</summary>
+  <div class="muted">${L3('Для сотрудников, у которых не работает Wi-Fi/геопозиция (например, проводной интернет). Задайте личный код 4–8 цифр и сообщите его лично. Код хранится только в зашифрованном виде.', 'Wi-Fi/геолокация істемейтін қызметкерлерге (мысалы, сымды интернет). 4–8 саннан тұратын жеке код беріңіз.', 'For employees whose Wi-Fi/location check does not work (e.g. wired internet). Set a personal 4–8 digit code and tell it personally. Stored only as a hash.')}</div>
+  ${S.emps.filter((e) => e.group !== 'guard').map((e) => `<div class="row2"><span style="flex:1">${h(e.name)}${e.code_ok ? ' <span class="tag gold">' + L3('код есть', 'код бар', 'code set') + '</span>' : ''}</span><input id="cd_${e.id}" type="text" inputmode="numeric" maxlength="8" placeholder="${L3('код', 'код', 'code')}" style="max-width:110px"><button class="ghost" style="width:auto" onclick="codeSet('${e.id}')">${L3('Задать', 'Беру', 'Set')}</button>${e.code_ok ? `<button class="ghost" style="width:auto" onclick="codeOff('${e.id}')">✕</button>` : ''}</div>`).join('')}</details>`;
+const codeApi = async (body) => { const tk = await auth.currentUser.getIdToken(); const r = await fetch('/api/code', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ...body, idToken: tk }) }); let j = {}; try { j = await r.json(); } catch (_) {} return { status: r.status, ...j }; };
+window.codeSet = async (uid) => { const v = ($('cd_' + uid)?.value || '').trim(); if (!/^\d{4,8}$/.test(v)) return toast(L3('Код: от 4 до 8 цифр', 'Код: 4–8 сан', 'Code: 4–8 digits')); const r = await codeApi({ action: 'set', uid, code: v }); toast(r.ok ? L3('Код задан', 'Код берілді', 'Code set') : L3('Ошибка', 'Қате', 'Error') + ': ' + (r.error || r.status)); };
+window.codeOff = async (uid) => { const r = await codeApi({ action: 'off', uid }); toast(r.ok ? L3('Код отключён', 'Код өшірілді', 'Code removed') : L3('Ошибка', 'Қате', 'Error') + ': ' + (r.error || r.status)); };
+window.codeIn = async () => { const v = ($('att_code')?.value || '').trim(); if (!v) return; say('⏳ ' + t('wait')); const r = await codeApi({ action: 'checkin', code: v, device: typeof deviceId !== 'undefined' ? deviceId : 'code' }); if (r.ok) { S.att = { user_id: S.me.uid, scan_date: dayKey(), scanned_at: { toDate: () => new Date() } }; say(''); toast(L3('Отметка принята', 'Белгі қабылданды', 'Checked in')); paint(); } else say(r.error === 'wrong' ? L3('Неверный код. Осталось попыток: ', 'Код қате. Әрекет қалды: ', 'Wrong code. Attempts left: ') + (r.left ?? '') : r.error === 'locked' ? L3('Слишком много попыток. Обратитесь к руководителю.', 'Тым көп әрекет. Басшыға хабарласыңыз.', 'Too many attempts. Contact your manager.') : L3('Не удалось отметиться', 'Белгілену мүмкін болмады', 'Check-in failed') + ' (' + (r.error || r.status) + ')', 1); };
 function data() {
   const o = S.office, A = S.admin;
   const att = can('att') ? `<details class="card" open><summary>${sm('clock', t('att'))}</summary>
@@ -1799,13 +1808,19 @@ function data() {
       <p class="muted">${o ? `Wi-Fi (IP): ${(o.allowed_ips || []).map((x) => h(x)).join(', ') || '—'}<br>${t('point')}: ${o.geo_lat?.toFixed(5)}, ${o.geo_lng?.toFixed(5)} · ${t('rad')} ${o.geo_radius}` : t('noOff')}</p>
       <input id="o_r" type="number" min="50" value="${o?.geo_radius || 150}"><div class="muted">${t('radLbl')}</div>
       <button class="btn" onclick="bindOffice()">${t('bind')}</button><button class="dark" onclick="addWifi()">${t('addW')}</button><p class="muted">${t('offHint')}</p>${ipBlock(o)}</details>` : '';
-  return `${pgHead(sm('chart', t('data')))}${att}${reps}${A ? rolesCard() : ''}${A ? coCard() : ''}${A ? inqCard() : ''}${off}`;
+  return `${pgHead(sm('chart', t('data')))}${att}${reps}${A ? rolesCard() : ''}${A ? coCard() : ''}${A ? codeCard() : ''}${A ? inqCard() : ''}${off}`;
 }
 window.exp = (k) => { if (!can('export')) return toast(t('n_noPerm')); dl(k, SRC[k]()); };
 
 // ===== отметка: Wi-Fi офиса ИЛИ геопозиция (работает и без Wi-Fi) =====
 const posTry = (o) => new Promise((ok, no) => navigator.geolocation ? navigator.geolocation.getCurrentPosition(ok, no, o) : no({ code: 0 }));
 const getPos = async () => { try { return await posTry({ enableHighAccuracy: true, timeout: 12000, maximumAge: 0 }); } catch (e) { if (e && e.code === 1) throw e; return await posTry({ enableHighAccuracy: false, timeout: 15000, maximumAge: 120000 }); } };
+// все публичные адреса этого устройства (IPv4 и IPv6, несколько сервисов — проводное подключение часто выходит с другим адресом)
+const myIps = async () => {
+  const one = (u, parse) => Promise.race([fetch(u, { cache: 'no-store' }).then((r) => r.text()).then(parse), new Promise((_, no) => setTimeout(no, 4500))]);
+  const r = await Promise.allSettled([one('https://api.ipify.org?format=json', (x) => JSON.parse(x).ip), one('https://api64.ipify.org?format=json', (x) => JSON.parse(x).ip), one('https://www.cloudflare.com/cdn-cgi/trace', (x) => (x.match(/^ip=(.+)$/m) || [])[1])]);
+  return [...new Set(r.filter((x) => x.status === 'fulfilled' && x.value).map((x) => String(x.value).trim()))];
+};
 window.checkIn = async () => {
   say('⏳ ' + t('wait'));
   let st = 'office';
@@ -1813,11 +1828,11 @@ window.checkIn = async () => {
     const o = (await getDoc(doc(db, 'settings', 'office'))).data();
     if (!o || o.geo_lat == null) return say(t('nooffice'), 1);
     let how = 'wifi', ipOk = false, loc = null;
-    try { const ip = await Promise.race([myIp(), new Promise((_, no) => setTimeout(no, 4000))]); ipOk = (o.allowed_ips || []).includes(ip); } catch (_) {}
+    const ips = await myIps(); ipOk = ips.some((ip) => (o.allowed_ips || []).includes(ip)); const ipNote = ' (IP: ' + (ips.join(', ') || '—') + ')';
     if (!ipOk) {
-      let p; try { p = await getPos(); } catch (e) { return say(t(e && e.code === 1 ? 'n_geoDenied' : 'n_geoFail'), 1); }
+      let p; try { p = await getPos(); } catch (e) { return say(t(e && e.code === 1 ? 'n_geoDenied' : 'n_geoFail') + ipNote, 1); }
       const d = dist(p.coords.latitude, p.coords.longitude, o.geo_lat, o.geo_lng), r = o.geo_radius || 150, acc = Math.min(p.coords.accuracy || 0, 100);
-      if (d - acc > r) return say(t('far', Math.round(d), r), 1);
+      if (d - acc > r) return say(t('far', Math.round(d), r) + ipNote, 1);
       how = 'gps'; loc = { lat: p.coords.latitude, lng: p.coords.longitude, acc: Math.round(p.coords.accuracy || 0) };
     } else { try { const q = await posTry({ enableHighAccuracy: false, timeout: 4000, maximumAge: 300000 }); loc = { lat: q.coords.latitude, lng: q.coords.longitude, acc: Math.round(q.coords.accuracy || 0) }; } catch (_) {} }
     st = 'profile'; await fp; const dev = deviceId || 'unknown-device', u = S.me, pr = doc(db, 'profiles', u.uid), ps = await getDoc(pr);
@@ -1849,7 +1864,9 @@ const attCard = () => {
   const body = ok ? `<span class="aok${lateX ? ' lt' : ''}">${ico('shield')}${t('okAt', hm(S.att.scanned_at?.toDate?.()))}${lateX ? ' · ' + t('late') : ''}</span>`
     : S.msg ? `<span class="${S.err ? 'bad' : ''}">${h(S.msg)}</span>${S.err ? ` <button class="lnk" onclick="autoCheck(true)">${t('n_retry')}</button>` : ''}`
     : `<span class="muted">${t('n_attAuto')} ${t('n_attDue')}</span>`;
-  return `<div class="card attc">${body}</div>`;
+  const codeOn = !ok && (S.emps || []).find((e) => e.id === S.me.uid)?.code_ok;
+  const codeBox = codeOn ? `<div class="codeb"><div class="muted">${L3('Не получается отметиться автоматически? Введите личный код, выданный руководителем.', 'Автоматты түрде белгіленбесе, басшы берген жеке кодты енгізіңіз.', 'Cannot check in automatically? Enter the personal code given by your manager.')}</div><div class="row2"><input id="att_code" type="password" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="${L3('Код', 'Код', 'Code')}" onkeydown="if(event.key==='Enter')codeIn()"><button class="btn" onclick="codeIn()">${L3('Отметиться по коду', 'Код арқылы белгілену', 'Check in with code')}</button></div></div>` : '';
+  return `<div class="card attc">${body}${codeBox}</div>`;
 };
 setInterval(() => autoCheck(), 20000);
 // держим вход надёжно: просим браузер не очищать данные сайта
@@ -1957,7 +1974,7 @@ window.voice = () => {
 };
 { const sm = window.sendMsg; window.sendMsg = (...a) => { if (rec) rec.stop(); return sm(...a); }; }
 
-const APP_V = 'v70'; const APP_B = '1797327741';
+const APP_V = 'v70'; const APP_B = '1797439399';
 // ===== иконки (линейные, в цвет текста) =====
 const UIC = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
