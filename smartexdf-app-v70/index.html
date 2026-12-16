@@ -763,6 +763,24 @@ html[data-theme="black"] .afi.t-dc { background: rgba(255, 255, 255, .1); color:
 .afb:hover { opacity: 1; background: color-mix(in srgb, var(--ink, #888) 10%, transparent); }
 .apdk, .apx, .afw { grid-column: 1 / -1; }
 html .conv > .who, html .conv > .selbar { background: #f6f3ea !important; } html[data-theme="black"] .conv > .who, html[data-theme="black"] .conv > .selbar { background: #17171a !important; }
+/* чат A: форма пузырей как в утверждённом макете (без треугольных хвостиков, уголок у последнего в серии) */
+#msgs .mr .m::before, #msgs .mr .m.tl::before, #msgs .mr .m.me.tl::before { display: none !important; content: none !important; }
+#msgs .mr .m, #msgs .mr .m.tl, #msgs .mr .m.me.tl { border-radius: 16px !important; }
+#msgs .mr:not(.me):not(:has(+ .mr:not(.run):not(.me))) .m { border-bottom-left-radius: 5px !important; }
+#msgs .mr.me:not(:has(+ .mr.me:not(.run))) .m { border-bottom-right-radius: 5px !important; }
+#msgs .mr .m { padding: 7px 11px 6px; font-size: .95rem; }
+#msgs .mr { padding: 1px 12px; } #msgs .mr.run { padding-top: 6px; }
+html .conv .inp { padding: 8px 10px calc(8px + env(safe-area-inset-bottom)) !important; gap: 8px !important; }
+html .conv .inp .pill { border-radius: 22px !important; min-height: 42px; }
+html .conv .inp .btn.send { width: 42px; height: 42px; min-height: 42px; }
+html[data-theme="black"] .conv .inp .pill { background: #1f1f22; } html[data-theme="black"] .conv > .who small { color: #e8c14a !important; }
+#msgs .mr .m, #msgs .mr .m.me { border: 0 !important; }
+/* ПК: иконки верхней панели статичные, без раскрытия названий — только подсветка */
+@media (min-width: 900px) {
+  nav#nav button .lb, nav#nav button:hover .lb, nav#nav button:focus-visible .lb, nav#nav button.on .lb { display: none !important; max-width: 0 !important; opacity: 0 !important; margin: 0 !important; transition: none !important; }
+  html nav#nav button, nav#nav button svg { transition: background-color .15s ease !important; }
+  html nav#nav button { width: 42px !important; padding: 0 !important; justify-content: center; }
+}
 </style>
 </head>
 <body>
@@ -2028,7 +2046,7 @@ window.voice = () => {
 };
 { const sm = window.sendMsg; window.sendMsg = (...a) => { if (rec) rec.stop(); return sm(...a); }; }
 
-const APP_V = 'v70'; const APP_B = '1797441242';
+const APP_V = 'v70'; const APP_B = '1797442387';
 // ===== иконки (линейные, в цвет текста) =====
 const UIC = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
