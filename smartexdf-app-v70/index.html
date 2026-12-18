@@ -2053,7 +2053,7 @@ window.voice = () => {
 };
 { const sm = window.sendMsg; window.sendMsg = (...a) => { if (rec) rec.stop(); return sm(...a); }; }
 
-const APP_V = 'v70'; const APP_B = '1797442785';
+const APP_V = 'v70'; const APP_B = '1797565089';
 // ===== иконки (линейные, в цвет текста) =====
 const UIC = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
@@ -3580,6 +3580,7 @@ const apMemo = () => {
 };
 const apAct = (x) => apMemo().g[x.batch || x.id] || ms(x);
 const apGroups = () => { const m = new Map(); dedupAp(merge('appr')).forEach((x) => { const k = x.batch || x.id; (m.get(k) || m.set(k, []).get(k)).push(x); }); return m; };
+const apCard = (r) => { let c = r.el.outerHTML; if (apState(r.L2) === 'pending' && isCl('a_' + r.key)) c = c.split(stTag('pending')).join(`<span class="tag gr">${L3('Закрыто', 'Жабылды', 'Closed')}</span>`); return c; };
 const apState = (L2) => { const live = L2.filter((y) => y.status !== 'cancelled'); if (!live.length) return 'cancelled'; if (live.some((y) => y.status === 'pending')) return 'pending'; return live.some((y) => y.status === 'rejected') ? 'rejected' : 'approved'; };
 const apTm = (v) => { const d = new Date(v), n = new Date(), loc = VLANG[S.lang] || 'ru-RU';
   if (d.toDateString() === n.toDateString()) return d.toLocaleTimeString(loc, { hour: '2-digit', minute: '2-digit' });
@@ -3588,10 +3589,10 @@ const apTm = (v) => { const d = new Date(v), n = new Date(), loc = VLANG[S.lang]
 const apRow = (key, L2, sel, txt, full) => {
   const x = L2[0], st = apState(L2), kind = AKIND[x.kind] ? x.kind : 'text', th = 'a_' + key, me = S.me.uid;
   const unread = thMsgs(th).some((m) => m.from !== me && tmsg(m) > thSeen(th)) || L2.some((y) => y.to_uid === me && y.status === 'pending' && ms(y) > apSeen());
-  const rj = st === 'rejected' ? L2.find((y) => y.status === 'rejected') : null, kl = KINDS()[x.kind] || KINDS().text;
-  const sub = st === 'pending' ? h(x.name || '') + (x.kind === 'invoice' && x.amount ? ' · ' + fmtN(x.amount) + ' ₸' : '')
+  const cp = st === 'pending' && isCl('a_' + key), rj = st === 'rejected' ? L2.find((y) => y.status === 'rejected') : null, kl = KINDS()[x.kind] || KINDS().text;
+  const sub = cp ? L3('Закрыто', 'Жабылды', 'Closed') + ' · ' + h(x.name || '') : st === 'pending' ? h(x.name || '') + (x.kind === 'invoice' && x.amount ? ' · ' + fmtN(x.amount) + ' ₸' : '')
     : st === 'approved' ? L3('Согласовано', 'Келісілді', 'Approved') : st === 'rejected' ? L3('Отклонено', 'Қабылданбады', 'Rejected') + (rj?.to_name ? ' · ' + h(rj.to_name) : '') : L3('Отменено', 'Бас тартылды', 'Cancelled');
-  const ic = st === 'pending' ? aSvg(kind) : aSvg(st === 'approved' ? 'ok' : 'x'), cls = st === 'pending' ? 'k-' + kind : 's-' + st;
+  const ic = st === 'pending' && !cp ? aSvg(kind) : aSvg(st === 'approved' || cp ? 'ok' : 'x'), cls = st === 'pending' && !cp ? 'k-' + kind : cp ? 's-cancelled' : 's-' + st;
   return `<div class="apg${sel ? ' sel' : ''}" data-k="${h(key)}" data-t="${h(String(txt || '').toLowerCase().replace(/\s+/g, ' ').slice(0, 500))}"><div class="aprow" onclick="apSel('${h(key)}')"><span class="apic ${cls}">${ic}</span><div class="apt"><b>${h(x.title)}${unread ? '<span class="apnw"></span>' : ''}</b><small>${h(kl)} · ${sub}</small></div><span class="aptm">${apTm(apAct(x))}</span></div>${full || ''}</div>`;
 };
 window.apSel = (key) => { const wide = innerWidth >= 1100; S.apSel = !wide && S.apSel === key ? null : key; paint(); if (!wide) setTimeout(() => document.querySelector('.apg.sel')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' }), 60); };
@@ -3648,8 +3649,8 @@ window.apView = (id, name) => {
   if (!rows.length) return root.innerHTML;
   after.forEach((e) => e.remove());
   const wide = innerWidth >= 1100, keys = rows.map((r) => r.key); let sel = S.apSel; if (!keys.includes(sel)) sel = wide ? keys[0] : null;
-  if (wide) { const cur = rows.find((r) => r.key === sel); seg.insertAdjacentHTML('afterend', `<div class="apdk"><div class="apl">${rows.map((r) => apRow(r.key, r.L2, r.key === sel, r.el.textContent)).join('')}</div><div class="apr">${cur.el.outerHTML}</div></div>`); }
-  else seg.insertAdjacentHTML('afterend', `<div class="apx">${rows.map((r) => apRow(r.key, r.L2, r.key === sel, r.el.textContent, r.key === sel ? `<div class="apfull">${r.el.outerHTML}</div>` : '')).join('')}</div>`);
+  if (wide) { const cur = rows.find((r) => r.key === sel); seg.insertAdjacentHTML('afterend', `<div class="apdk"><div class="apl">${rows.map((r) => apRow(r.key, r.L2, r.key === sel, r.el.textContent)).join('')}</div><div class="apr">${apCard(cur)}</div></div>`); }
+  else seg.insertAdjacentHTML('afterend', `<div class="apx">${rows.map((r) => apRow(r.key, r.L2, r.key === sel, r.el.textContent, r.key === sel ? `<div class="apfull">${apCard(r)}</div>` : '')).join('')}</div>`);
   return root.innerHTML;
 }; }
 { const p0 = paint; paint = function () { const r = p0.apply(this, arguments); try { apFilt2(); apFilesFilter(); } catch (_) {} return r; }; }
