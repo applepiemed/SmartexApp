@@ -1558,7 +1558,8 @@ Object.assign(L.en, { n_noDept: "No department", n_deptT: "Departments", n_deptN
 // ===== v4: общие помощники =====
 const can = (p) => !!S.me && (S.admin || (S.me.perms || []).includes(p));
 const isAcct = () => !!S.me && (S.me.group === 'buh' || myR().includes('acct'));
-const canCal = () => !!S.me && (S.admin || isAcct() || S.me.group === 'law' || myR().includes('legal'));
+const ctrAll = () => !!S.me && (S.admin || isAcct() || S.me.group === 'law' || myR().includes('legal'));
+const canCal = () => !!S.me && (ctrAll() || (S.me.group !== 'labor' && S.me.group !== 'guard'));
 const dirs = () => S.emps.filter((e) => e.role === 'admin');
 const fmtN = (n) => (+n || 0).toLocaleString('ru-RU');
 const fsize = (n) => n > 1048576 ? (n / 1048576).toFixed(1) + ' МБ' : Math.max(1, Math.round(n / 1024)) + ' КБ';
@@ -1688,7 +1689,8 @@ window.apprNo = safe(async (id) => {
 const monthLim = () => { const d = new Date(); d.setMonth(d.getMonth() + 1); return dayKey(d); };
 const ctrState = (c) => c.end < dayKey() ? 'exp' : c.end <= monthLim() ? 'soon' : 'ok';
 const daysLeft = (c) => Math.round((new Date(c.end + 'T00:00:00') - new Date(dayKey() + 'T00:00:00')) / 864e5);
-const dueCtr = () => canCal() ? (S.src.ctr || []).filter((c) => !c.closed && c.end && ctrState(c) !== 'ok') : [];
+const ctrMine = (c) => ctrAll() || c.created_by === S.me?.uid;
+const dueCtr = () => canCal() ? (S.src.ctr || []).filter((c) => ctrMine(c) && !c.closed && c.end && ctrState(c) !== 'ok') : [];
 const remBanner = () => { const n = dueCtr().length; return n && S.tab !== 'cal' ? `<div class="card warnb tap" onclick="tab('cal')">${t('n_cBanner', n)}</div>` : ''; };
 const T0 = Date.now();
 const notify = async (title, body, tag) => {
@@ -1733,6 +1735,7 @@ const netBar = (on) => { let e = document.getElementById('netb'); if (!e) { e = 
 window.addEventListener('offline', () => netBar(false)); window.addEventListener('online', () => { netBar(true); revive(); }); if (!navigator.onLine) netBar(false);
 function cal() {
   if (!canCal()) return `<p class="muted center">${t('n_noPerm')}</p>`;
+  S.pf.ct ||= [];
   const now = new Date(), ym = S.cm || (S.cm = { y: now.getFullYear(), m: now.getMonth() }), all = S.src.ctr || [], arch = S.ca === 'arch';
   const first = new Date(ym.y, ym.m, 1), dim = new Date(ym.y, ym.m + 1, 0).getDate(), off = (first.getDay() + 6) % 7, pre = `${ym.y}-${pad(ym.m + 1)}-`;
   const ends = {}, starts = {}; all.filter((c) => !c.closed).forEach((c) => { if (c.end?.startsWith(pre)) (ends[+c.end.slice(8)] ||= []).push(c); if (c.start?.startsWith(pre)) (starts[+c.start.slice(8)] ||= []).push(c); });
@@ -1742,21 +1745,22 @@ function cal() {
     return `<div class="cd${today ? ' td' : ''}${w ? ' m' + w : ''}" title="${h([...E.map((c) => '⏹ ' + c.client), ...St.map((c) => '▶ ' + c.client)].join('\n'))}">${d}${St.length ? '<i class="s"></i>' : ''}</div>`; })).join('');
   const list = all.filter((c) => !!c.closed === arch).sort((a, b) => (a.end || '').localeCompare(b.end || '')).map((c) => { const s = ctrState(c), dl = daysLeft(c);
     return `<div class="card"><b>${h(c.client)}</b> ${c.title ? `<small>· ${h(c.title)}</small>` : ''}<br>${s === 'exp' ? `<span class="tag or">${t('n_cExp')}</span>` : s === 'soon' ? `<span class="tag or">${t('n_cLeft', dl)}</span>` : ''}
-      <span class="tag">${dmy(c.start)} → ${dmy(c.end)}</span>${c.amount ? `<span class="tag gold">${fmtN(c.amount)} ₸</span>` : ''}${c.note ? `<p><small>${h(c.note)}</small></p>` : ''}
-      <div class="two"><button class="ghost" onclick="renewC('${c.id}')">${t('n_cRenew')}</button><button class="ghost" onclick="${arch ? '' : `closeC('${c.id}')`}${arch ? `del('contracts','${c.id}')` : ''}">${arch ? t('del') : t('n_cClose')}</button></div></div>`; }).join('') || `<p class="muted center">${t('n_cEmpty')}</p>`;
+      <span class="tag">${dmy(c.start)} → ${dmy(c.end)}</span>${c.amount ? `<span class="tag gold">${fmtN(c.amount)} ₸</span>` : ''}${c.note ? `<p><small>${h(c.note)}</small></p>` : ''}${filesHtml(c)}${c.created_name && !ctrMine(c) ? `<p><small class="muted">${h(c.created_name)}</small></p>` : ''}
+      ${ctrMine(c) ? '<div class="two">' : '<div class="two" hidden>'}<button class="ghost" onclick="renewC('${c.id}')">${t('n_cRenew')}</button><button class="ghost" onclick="${arch ? '' : `closeC('${c.id}')`}${arch ? `del('contracts','${c.id}')` : ''}">${arch ? t('del') : t('n_cClose')}</button></div></div>`; }).join('') || `<p class="muted center">${t('n_cEmpty')}</p>`;
   return `<p><a href="#" onclick="tab('menu');return false">← ${t('menu')}</a></p><h3>${t('n_calT')}</h3>
     <div class="card"><div class="cnav"><button class="ghost" onclick="calMove(-1)">‹</button><b>${first.toLocaleDateString(LOC[S.lang], { month: 'long', year: 'numeric' })}</b><button class="ghost" onclick="calMove(1)">›</button></div><div class="cg">${wd}${cells}</div>
     <small class="muted">▶ — ${t('n_cStart')} · <span class="lg g"></span> ${t('n_cEnd')} · <span class="lg o"></span> ≤ 1 мес. · <span class="lg r"></span> ${t('n_cExp')}</small></div>
     <details class="card"><summary>+ ${t('n_calAdd')}</summary><input id="c_client" placeholder="${t('n_cClient')}"><input id="c_title" placeholder="${t('n_cNo')}">
       <div class="two"><div><div class="muted">${t('n_cStart')}</div><input id="c_start" type="date"></div><div><div class="muted">${t('n_cEnd')}</div><input id="c_end" type="date"></div></div>
-      <input id="c_amt" type="number" min="0" placeholder="${t('n_cAmt')}"><textarea id="c_note" rows="2" placeholder="${t('n_cNote')}"></textarea><button class="btn" onclick="addC()">${t('n_calAdd')}</button></details>
+      <input id="c_amt" type="number" min="0" placeholder="${t('n_cAmt')}"><textarea id="c_note" rows="2" placeholder="${t('n_cNote')}"></textarea>${fileBox('ct')}<button class="btn" onclick="addC()">${t('n_calAdd')}</button></details>
     <div class="seg"><button class="${!arch ? 'on' : ''}" onclick="setCa('act')">${t('n_cAct')}</button><button class="${arch ? 'on' : ''}" onclick="setCa('arch')">${t('n_cArch')}</button></div>${list}`;
 }
 window.setCa = (v) => { S.ca = v; paint(); };
 window.calMove = (n) => { const c = S.cm, d = new Date(c.y, c.m + n, 1); S.cm = { y: d.getFullYear(), m: d.getMonth() }; paint(); };
 window.addC = safe(async () => {
   const client = $('c_client').value.trim(), end = $('c_end').value; if (!client || !end) return toast(t('n_cBad'));
-  await addDoc(collection(db, 'contracts'), { client, title: $('c_title').value.trim(), start: $('c_start').value, end, amount: +$('c_amt').value || 0, note: $('c_note').value.trim(), closed: false, created_by: S.me.uid, created_name: S.me.name, created_at: serverTimestamp() });
+  const files = await upFiles('ct');
+  await addDoc(collection(db, 'contracts'), { client, files, title: $('c_title').value.trim(), start: $('c_start').value, end, amount: +$('c_amt').value || 0, note: $('c_note').value.trim(), closed: false, created_by: S.me.uid, created_name: S.me.name, created_at: serverTimestamp() });
   ['c_client', 'c_title', 'c_start', 'c_end', 'c_amt', 'c_note'].forEach((i) => $(i).value = ''); toast(t('n_cSaved'));
 });
 window.renewC = safe(async (id) => { const v = prompt(t('n_cNewEnd')); if (!v) return; if (!/^\d{4}-\d\d-\d\d$/.test(v.trim())) return toast(t('n_cBad')); await updateDoc(doc(db, 'contracts', id), { end: v.trim(), closed: false, renewed_at: serverTimestamp() }); toast(t('n_cSaved')); });
@@ -2053,7 +2057,7 @@ window.voice = () => {
 };
 { const sm = window.sendMsg; window.sendMsg = (...a) => { if (rec) rec.stop(); return sm(...a); }; }
 
-const APP_V = 'v70'; const APP_B = '1797565089';
+const APP_V = 'v70'; const APP_B = '1797582170';
 // ===== иконки (линейные, в цвет текста) =====
 const UIC = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
@@ -3370,7 +3374,7 @@ function cvMap(y) {
   const by = {}, add = (d, it) => (by[d] = by[d] || []).push(it);
   myDue().forEach((x) => add(x.due, { k: 'task', x }));
   (S.src.ce || []).forEach((e) => e.date && add(e.date, { k: 'ev', e }));
-  if (canCal()) (S.src.ctr || []).filter((c) => !c.closed && c.end).forEach((c) => add(c.end, { k: 'ctr', c }));
+  if (canCal()) (S.src.ctr || []).filter((c) => ctrMine(c) && !c.closed && c.end).forEach((c) => add(c.end, { k: 'ctr', c }));
   if (isHR()) [y - 1, y, y + 1].forEach((yy) => cvBdOn(yy).forEach((o) => add(o.date, { k: 'bd', b: o.b })));
   Object.values(by).forEach((a) => a.sort((p, q) => String(p.e?.time || '99').localeCompare(String(q.e?.time || '99'))));
   return by;
