@@ -788,6 +788,10 @@ html[data-theme="black"] .conv .inp .pill { background: #1f1f22; } html[data-the
   html body nav#nav[id] { left: 210px !important; }
 }
 @media (min-width: 1400px) { html body nav#nav[id] { left: 300px !important; } }
+
+.cfl .row,.fbox .row{display:flex;align-items:center;gap:8px}
+img.fth{width:56px;height:56px;object-fit:cover;border-radius:10px;cursor:zoom-in;flex:none;border:1px solid rgba(255,255,255,.15)}
+.fnm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1591,7 +1595,8 @@ window.backSite = () => { S.loginMode = false; S.lerr = ''; showGuest(); };
 // ===== файлы (хранятся в Firestore частями, остаются после увольнения) =====
 const MAXF = 4 * 1024 * 1024, MAXN = 3, CH = 600000;
 S.pf = { a: [], t: [], u: [], ap: [], c: [] };
-const fileList = (k) => S.pf[k].map((f, i) => `<div class="row"><span>📎 ${h(f.name)} <small>${fsize(f.size)}</small></span><a href="#" onclick="rmF('${k}',${i});return false">✕</a></div>`).join('');
+const _thU = new WeakMap(); const thUrl = (f) => { if (!_thU.has(f)) _thU.set(f, URL.createObjectURL(f)); return _thU.get(f); };
+const fileList = (k) => S.pf[k].map((f, i) => `<div class="row">${/^image\//.test(f.type) ? `<img class="fth" src="${thUrl(f)}" alt="" onclick="window.open(this.src)">` : '<span>📎</span>'}<span class="fnm">${h(f.name)} <small>${fsize(f.size)}</small></span><a href="#" onclick="rmF('${k}',${i});return false">✕</a></div>`).join('');
 const fileBox = (k) => `<div class="fbox"><label class="ghost fbtn">📎 ${t('n_attach')}<input type="file" multiple hidden onchange="pickF('${k}',this)"></label><button type="button" class="ghost fbtn vrb" onclick="vrec('${k}')">🎙 ${t('n_vRec')}</button><div id="fbl_${k}">${fileList(k)}</div></div>`;
 window.pickF = (k, el) => { for (const f of el.files) { if (f.size > MAXF) { toast(t('n_fBig')); continue; } if (S.pf[k].length >= MAXN) { toast(t('n_fMany')); break; } S.pf[k].push(f); } el.value = ''; const b = $('fbl_' + k); if (b) b.innerHTML = fileList(k); };
 window.rmF = (k, i) => { S.pf[k].splice(i, 1); const b = $('fbl_' + k); if (b) b.innerHTML = fileList(k); };
@@ -2057,7 +2062,7 @@ window.voice = () => {
 };
 { const sm = window.sendMsg; window.sendMsg = (...a) => { if (rec) rec.stop(); return sm(...a); }; }
 
-const APP_V = 'v70'; const APP_B = '1797582170';
+const APP_V = 'v70'; const APP_B = '1797583275';
 // ===== иконки (линейные, в цвет текста) =====
 const UIC = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
@@ -3663,6 +3668,15 @@ window.apHt = (t) => { const inp = (t && t.closest && t.closest('.inp')) || docu
 const ensureMic = () => document.querySelectorAll('.conv .inp').forEach((inp) => { const s = inp.querySelector('.btn.send:not(.mic)'); if (s && !inp.querySelector('.btn.mic')) { const b = document.createElement('button'); b.className = 'btn send mic'; b.setAttribute('aria-label', t('n_vMsg')); b.setAttribute('onclick', "vrec('c')"); b.innerHTML = aSvg('mic'); s.after(b); } window.apHt(inp.querySelector('#mi')); });
 new MutationObserver(() => { try { ensureMic(); } catch (_) {} }).observe(document.body, { childList: true, subtree: true });
 document.addEventListener('input', (e) => { if (e.target && e.target.id === 'mi') window.apHt(e.target); }, true);
+// --- вставка скриншотов и файлов из буфера обмена (Ctrl+V) в поля с вложениями
+document.addEventListener('paste', (e) => {
+  const fs = [...(e.clipboardData?.files || [])]; if (!fs.length) return;
+  let key = null; for (let n = document.activeElement; n && n !== document.body; n = n.parentElement) { const b = n.querySelector?.('[id^="fbl_"]'); if (b) { key = b.id.slice(4); break; } }
+  if (!key || !S.pf || !S.pf[key]) return;
+  e.preventDefault();
+  const named = fs.map((f, i) => (f.name && f.name !== 'image.png' ? f : new File([f], `${L3('Скриншот', 'Скриншот', 'Screenshot')}_${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}${fs.length > 1 ? '_' + (i + 1) : ''}.${(f.type.split('/')[1] || 'png').replace('jpeg', 'jpg')}`, { type: f.type })));
+  window.pickF(key, { files: named, value: '' }); try { window.apHt(document.activeElement); } catch (_) {}
+}, true);
 
 document.documentElement.lang = S.lang;
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
